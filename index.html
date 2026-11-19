@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
   <!-- App Styles -->
-  <link rel="stylesheet" href="styles.css?v=6.0">
+  <link rel="stylesheet" href="styles.css?v=7.0">
 </head>
 <body>
 
@@ -76,8 +76,14 @@
   <main class="app-main">
     
     <!-- Sidebar Panel: Search & Filters & Site Cards List -->
-    <aside class="sidebar-panel">
+    <aside class="sidebar-panel" id="sidebar-panel">
       
+      <!-- Mobile Bottom-Sheet Drag/Toggle Bar -->
+      <div class="mobile-sheet-handle" id="mobile-sheet-toggle" title="點擊展開/收合場址面板">
+        <span class="sheet-bar"></span>
+        <span class="sheet-label" id="mobile-sheet-label"><i class="fa-solid fa-chevron-down"></i> 收合清單看地圖</span>
+      </div>
+
       <!-- Search Input -->
       <div class="sidebar-header">
         <div class="search-box">
@@ -166,14 +172,17 @@
 
       <!-- NLSC Map Layers Switcher Widget (國土測繪圖資服務雲樣式) -->
       <div class="nlsc-basemap-widget" id="nlsc-basemap-widget">
-        <div class="nlsc-widget-header">
+        <div class="nlsc-widget-header" id="nlsc-widget-toggle" title="點擊隱藏/展開圖資切換器">
           <div class="nlsc-brand">
             <i class="fa-solid fa-map-location-dot"></i>
             <span>國土測繪圖資服務雲</span>
           </div>
-          <span class="nlsc-badge">NLSC WMTS</span>
+          <div class="nlsc-header-right">
+            <span class="nlsc-badge">NLSC WMTS</span>
+            <i class="fa-solid fa-chevron-up nlsc-toggle-icon"></i>
+          </div>
         </div>
-        <div class="nlsc-layers-grid">
+        <div class="nlsc-layers-grid" id="nlsc-layers-grid">
           <div class="nlsc-layer-btn active" data-layer="nlsc_emap">
             <i class="fa-solid fa-map"></i>
             <span>通用版電子地圖</span>
@@ -194,8 +203,11 @@
       </div>
 
       <!-- Map Floating Legend -->
-      <div class="map-legend">
-        <div class="legend-title">開發條件分級圖例</div>
+      <div class="map-legend" id="map-legend">
+        <div class="legend-title" id="map-legend-toggle" title="點擊收合/展開圖例">
+          <span>開發條件分級圖例</span>
+          <i class="fa-solid fa-chevron-down legend-toggle-icon"></i>
+        </div>
         <div class="legend-items">
           <div class="legend-item"><span class="legend-color" style="background: var(--tier-1);"></span> 第 Ⅰ 級 (最優先)</div>
           <div class="legend-item"><span class="legend-color" style="background: var(--tier-2);"></span> 第 Ⅱ 級 (次優先)</div>
@@ -490,7 +502,7 @@
   <script src="sites_data.js?v=6.0"></script>
 
   <!-- App Logic Script -->
-  <script src="app.js?v=6.0"></script>
+  <script src="app.js?v=7.0"></script>
 
 </body>
 </html>

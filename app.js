@@ -74,9 +74,56 @@ document.addEventListener('DOMContentLoaded', () => {
   function setupImmediateListeners() {
     // Filter Panel Toggle
     if (btnToggleFilters && filtersContainer) {
+      // Auto-collapse filters on mobile/tablet so map & site list are immediately visible
+      if (window.innerWidth <= 900) {
+        btnToggleFilters.classList.add('collapsed');
+        filtersContainer.classList.add('collapsed');
+      }
       btnToggleFilters.addEventListener('click', () => {
         btnToggleFilters.classList.toggle('collapsed');
         filtersContainer.classList.toggle('collapsed');
+      });
+    }
+
+    // NLSC Basemap Widget Collapse/Expand Toggle
+    const nlscWidget = document.getElementById('nlsc-basemap-widget');
+    const nlscWidgetToggle = document.getElementById('nlsc-widget-toggle');
+    if (nlscWidget && nlscWidgetToggle) {
+      if (window.innerWidth <= 900) {
+        nlscWidget.classList.add('collapsed');
+      }
+      nlscWidgetToggle.addEventListener('click', () => {
+        nlscWidget.classList.toggle('collapsed');
+      });
+    }
+
+    // Map Legend Collapse/Expand Toggle
+    const mapLegend = document.getElementById('map-legend');
+    const mapLegendToggle = document.getElementById('map-legend-toggle');
+    if (mapLegend && mapLegendToggle) {
+      if (window.innerWidth <= 900) {
+        mapLegend.classList.add('collapsed');
+      }
+      mapLegendToggle.addEventListener('click', () => {
+        mapLegend.classList.toggle('collapsed');
+      });
+    }
+
+    // Mobile Bottom-Sheet Collapse/Expand Toggle
+    const sidebarPanel = document.getElementById('sidebar-panel');
+    const mobileSheetToggle = document.getElementById('mobile-sheet-toggle');
+    const mobileSheetLabel = document.getElementById('mobile-sheet-label');
+    if (sidebarPanel && mobileSheetToggle) {
+      mobileSheetToggle.addEventListener('click', () => {
+        const isCollapsed = sidebarPanel.classList.toggle('sheet-collapsed');
+        if (mobileSheetLabel) {
+          mobileSheetLabel.innerHTML = isCollapsed
+            ? '<i class="fa-solid fa-chevron-up"></i> 展開篩選與清單'
+            : '<i class="fa-solid fa-chevron-down"></i> 收合清單看地圖';
+        }
+        setTimeout(() => {
+          if (map) map.invalidateSize();
+        }, 320);
       });
     }
 
@@ -186,6 +233,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Header Basemap Switcher Toggle
     if (btnToggleBasemap) {
       btnToggleBasemap.addEventListener('click', () => {
+        const widgetEl = document.getElementById('nlsc-basemap-widget');
+        if (widgetEl && widgetEl.classList.contains('collapsed')) {
+          widgetEl.classList.remove('collapsed');
+          return;
+        }
         const order = ['nlsc_emap', 'nlsc_photo', 'nlsc_cadastral', 'nlsc_b5000'];
         const nextIdx = (order.indexOf(activeBasemap) + 1) % order.length;
         switchBasemap(order[nextIdx]);
