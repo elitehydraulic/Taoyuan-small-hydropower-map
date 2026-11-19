@@ -35,11 +35,11 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 10.0,
     "images": [
-      "site_assets/01/image_1.png",
-      "site_assets/01/image_2.jpeg",
-      "site_assets/01/image_3.jpeg",
-      "site_assets/01/image_4.jpeg",
-      "site_assets/01/image_5.jpeg"
+      "site_assets/01/image_1.webp",
+      "site_assets/01/image_2.webp",
+      "site_assets/01/image_3.webp",
+      "site_assets/01/image_4.webp",
+      "site_assets/01/image_5.webp"
     ],
     "old_sort_no": 1,
     "struct_code": "118000-01",
@@ -81,11 +81,11 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 9.0,
     "images": [
-      "site_assets/02/image_1.png",
-      "site_assets/02/image_2.jpeg",
-      "site_assets/02/image_3.jpeg",
-      "site_assets/02/image_4.jpeg",
-      "site_assets/02/image_5.jpeg"
+      "site_assets/02/image_1.webp",
+      "site_assets/02/image_2.webp",
+      "site_assets/02/image_3.webp",
+      "site_assets/02/image_4.webp",
+      "site_assets/02/image_5.webp"
     ],
     "old_sort_no": 2,
     "struct_code": "118000-10",
@@ -127,11 +127,11 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 7.5,
     "images": [
-      "site_assets/03/image_1.jpg",
-      "site_assets/03/image_2.jpeg",
-      "site_assets/03/image_3.jpeg",
-      "site_assets/03/image_4.jpeg",
-      "site_assets/03/image_5.jpeg"
+      "site_assets/03/image_1.webp",
+      "site_assets/03/image_2.webp",
+      "site_assets/03/image_3.webp",
+      "site_assets/03/image_4.webp",
+      "site_assets/03/image_5.webp"
     ],
     "old_sort_no": 3,
     "struct_code": "121000-01",
@@ -173,10 +173,10 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 6.5,
     "images": [
-      "site_assets/04/image_1.png",
-      "site_assets/04/image_2.jpeg",
-      "site_assets/04/image_3.png",
-      "site_assets/04/image_4.png"
+      "site_assets/04/image_1.webp",
+      "site_assets/04/image_2.webp",
+      "site_assets/04/image_3.webp",
+      "site_assets/04/image_4.webp"
     ],
     "old_sort_no": 4,
     "struct_code": "126000-02",
@@ -218,11 +218,11 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 7.5,
     "images": [
-      "site_assets/05/image_1.png",
-      "site_assets/05/image_2.jpeg",
-      "site_assets/05/image_3.jpeg",
-      "site_assets/05/image_4.jpeg",
-      "site_assets/05/image_5.jpeg"
+      "site_assets/05/image_1.webp",
+      "site_assets/05/image_2.webp",
+      "site_assets/05/image_3.webp",
+      "site_assets/05/image_4.webp",
+      "site_assets/05/image_5.webp"
     ],
     "old_sort_no": 5,
     "struct_code": "118000-12",
@@ -264,10 +264,10 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 7.5,
     "images": [
-      "site_assets/06/image_1.png",
-      "site_assets/06/image_2.jpeg",
-      "site_assets/06/image_3.jpeg",
-      "site_assets/06/image_4.jpeg"
+      "site_assets/06/image_1.webp",
+      "site_assets/06/image_2.webp",
+      "site_assets/06/image_3.webp",
+      "site_assets/06/image_4.webp"
     ],
     "old_sort_no": 6,
     "struct_code": "118000-13",
@@ -309,11 +309,11 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 7.5,
     "images": [
-      "site_assets/07/image_1.png",
-      "site_assets/07/image_2.jpeg",
-      "site_assets/07/image_3.jpeg",
-      "site_assets/07/image_4.jpeg",
-      "site_assets/07/image_5.jpeg"
+      "site_assets/07/image_1.webp",
+      "site_assets/07/image_2.webp",
+      "site_assets/07/image_3.webp",
+      "site_assets/07/image_4.webp",
+      "site_assets/07/image_5.webp"
     ],
     "old_sort_no": 7,
     "struct_code": "118000-11",
@@ -328,11 +328,11 @@ window.SITES_DATA = [
     "river": "大堀溪",
     "tier": "Ⅰ",
     "notes": "",
-    "twd97_coord": "X：270965.5530；Y：2768360.9598",
-    "twd97_x": 270965.553,
-    "twd97_y": 2768360.9598,
-    "lat": 25.023178702889055,
-    "lng": 121.20774182619,
+    "twd97_coord": "X：260597.0956；Y：2770627.7100",
+    "twd97_x": 260597.0956,
+    "twd97_y": 2770627.71,
+    "lat": 25.043751731127227,
+    "lng": 121.10502129279223,
     "structure_type": "既有設施：大堀溪攔河堰4",
     "development_type": "□引水管渠落差(如跌水工、消能工等) □堰壩高程 □建造/改建時直接設置於閘門 □水庫相連管路或水源調度管路 □原水至淨水場輸水管路 ■水道上具明顯落差(如固床工、落差工等) □支流、排水、圳路匯流處落差 □其他： ex.配合治理工程、簡易自來水、其他引水設施等有水頭可利用者",
     "land_owner": "公有地",
@@ -355,11 +355,11 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 7.5,
     "images": [
-      "site_assets/08/image_1.png",
-      "site_assets/08/image_2.jpeg",
-      "site_assets/08/image_3.jpeg",
-      "site_assets/08/image_4.png",
-      "site_assets/08/image_5.png"
+      "site_assets/08/image_1.webp",
+      "site_assets/08/image_2.webp",
+      "site_assets/08/image_3.webp",
+      "site_assets/08/image_4.webp",
+      "site_assets/08/image_5.webp"
     ],
     "old_sort_no": 8,
     "struct_code": "123000-04",
@@ -401,10 +401,10 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 6.5,
     "images": [
-      "site_assets/09/image_1.png",
-      "site_assets/09/image_2.jpeg",
-      "site_assets/09/image_3.png",
-      "site_assets/09/image_4.png"
+      "site_assets/09/image_1.webp",
+      "site_assets/09/image_2.webp",
+      "site_assets/09/image_3.webp",
+      "site_assets/09/image_4.webp"
     ],
     "old_sort_no": 9,
     "struct_code": "126000-06",
@@ -446,9 +446,9 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 6.5,
     "images": [
-      "site_assets/10/image_1.jpg",
-      "site_assets/10/image_2.jpeg",
-      "site_assets/10/image_3.jpeg"
+      "site_assets/10/image_1.webp",
+      "site_assets/10/image_2.webp",
+      "site_assets/10/image_3.webp"
     ],
     "old_sort_no": 10,
     "struct_code": "121000-05",
@@ -490,9 +490,9 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 7.0,
     "images": [
-      "site_assets/11/image_1.png",
-      "site_assets/11/image_2.png",
-      "site_assets/11/image_3.png"
+      "site_assets/11/image_1.webp",
+      "site_assets/11/image_2.webp",
+      "site_assets/11/image_3.webp"
     ],
     "old_sort_no": 11,
     "struct_code": "126000-04",
@@ -534,9 +534,9 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 6.0,
     "images": [
-      "site_assets/12/image_1.png",
-      "site_assets/12/image_2.png",
-      "site_assets/12/image_3.png"
+      "site_assets/12/image_1.webp",
+      "site_assets/12/image_2.webp",
+      "site_assets/12/image_3.webp"
     ],
     "old_sort_no": 12,
     "struct_code": "126000-03",
@@ -578,11 +578,11 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 6.0,
     "images": [
-      "site_assets/13/image_1.jpg",
-      "site_assets/13/image_2.jpeg",
-      "site_assets/13/image_3.jpeg",
-      "site_assets/13/image_4.jpeg",
-      "site_assets/13/image_5.png"
+      "site_assets/13/image_1.webp",
+      "site_assets/13/image_2.webp",
+      "site_assets/13/image_3.webp",
+      "site_assets/13/image_4.webp",
+      "site_assets/13/image_5.webp"
     ],
     "old_sort_no": 13,
     "struct_code": "121000-06",
@@ -624,11 +624,11 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 7.0,
     "images": [
-      "site_assets/14/image_1.jpg",
-      "site_assets/14/image_2.jpeg",
-      "site_assets/14/image_3.jpeg",
-      "site_assets/14/image_4.jpeg",
-      "site_assets/14/image_5.jpeg"
+      "site_assets/14/image_1.webp",
+      "site_assets/14/image_2.webp",
+      "site_assets/14/image_3.webp",
+      "site_assets/14/image_4.webp",
+      "site_assets/14/image_5.webp"
     ],
     "old_sort_no": 14,
     "struct_code": "121000-11",
@@ -670,11 +670,11 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 6.0,
     "images": [
-      "site_assets/15/image_1.jpg",
-      "site_assets/15/image_2.jpeg",
-      "site_assets/15/image_3.jpeg",
-      "site_assets/15/image_4.jpeg",
-      "site_assets/15/image_5.jpeg"
+      "site_assets/15/image_1.webp",
+      "site_assets/15/image_2.webp",
+      "site_assets/15/image_3.webp",
+      "site_assets/15/image_4.webp",
+      "site_assets/15/image_5.webp"
     ],
     "old_sort_no": 15,
     "struct_code": "121000-08",
@@ -716,11 +716,11 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 6.0,
     "images": [
-      "site_assets/16/image_1.jpg",
-      "site_assets/16/image_2.jpeg",
-      "site_assets/16/image_3.jpeg",
-      "site_assets/16/image_4.jpeg",
-      "site_assets/16/image_5.jpeg"
+      "site_assets/16/image_1.webp",
+      "site_assets/16/image_2.webp",
+      "site_assets/16/image_3.webp",
+      "site_assets/16/image_4.webp",
+      "site_assets/16/image_5.webp"
     ],
     "old_sort_no": 16,
     "struct_code": "121000-03",
@@ -762,11 +762,11 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 7.0,
     "images": [
-      "site_assets/17/image_1.png",
-      "site_assets/17/image_2.jpeg",
-      "site_assets/17/image_3.jpeg",
-      "site_assets/17/image_4.png",
-      "site_assets/17/image_5.png"
+      "site_assets/17/image_1.webp",
+      "site_assets/17/image_2.webp",
+      "site_assets/17/image_3.webp",
+      "site_assets/17/image_4.webp",
+      "site_assets/17/image_5.webp"
     ],
     "old_sort_no": 17,
     "struct_code": "123000-02",
@@ -808,11 +808,11 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 7.0,
     "images": [
-      "site_assets/18/image_1.png",
-      "site_assets/18/image_2.jpeg",
-      "site_assets/18/image_3.jpeg",
-      "site_assets/18/image_4.jpeg",
-      "site_assets/18/image_5.jpeg"
+      "site_assets/18/image_1.webp",
+      "site_assets/18/image_2.webp",
+      "site_assets/18/image_3.webp",
+      "site_assets/18/image_4.webp",
+      "site_assets/18/image_5.webp"
     ],
     "old_sort_no": 18,
     "struct_code": "118000-15",
@@ -854,10 +854,10 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 6.0,
     "images": [
-      "site_assets/19/image_1.png",
-      "site_assets/19/image_2.jpeg",
-      "site_assets/19/image_3.png",
-      "site_assets/19/image_4.png"
+      "site_assets/19/image_1.webp",
+      "site_assets/19/image_2.webp",
+      "site_assets/19/image_3.webp",
+      "site_assets/19/image_4.webp"
     ],
     "old_sort_no": 19,
     "struct_code": "126000-09",
@@ -899,11 +899,11 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 5.5,
     "images": [
-      "site_assets/20/image_1.jpg",
-      "site_assets/20/image_2.jpeg",
-      "site_assets/20/image_3.jpeg",
-      "site_assets/20/image_4.jpeg",
-      "site_assets/20/image_5.jpeg"
+      "site_assets/20/image_1.webp",
+      "site_assets/20/image_2.webp",
+      "site_assets/20/image_3.webp",
+      "site_assets/20/image_4.webp",
+      "site_assets/20/image_5.webp"
     ],
     "old_sort_no": 20,
     "struct_code": "121000-02",
@@ -945,10 +945,10 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 6.5,
     "images": [
-      "site_assets/23/image_1.jpg",
-      "site_assets/23/image_2.jpeg",
-      "site_assets/23/image_3.jpeg",
-      "site_assets/23/image_4.jpeg"
+      "site_assets/23/image_1.webp",
+      "site_assets/23/image_2.webp",
+      "site_assets/23/image_3.webp",
+      "site_assets/23/image_4.webp"
     ],
     "old_sort_no": 23,
     "struct_code": "121000-15",
@@ -990,11 +990,11 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 5.5,
     "images": [
-      "site_assets/24/image_1.jpg",
-      "site_assets/24/image_2.jpg",
-      "site_assets/24/image_3.jpg",
-      "site_assets/24/image_4.png",
-      "site_assets/24/image_5.png"
+      "site_assets/24/image_1.webp",
+      "site_assets/24/image_2.webp",
+      "site_assets/24/image_3.webp",
+      "site_assets/24/image_4.webp",
+      "site_assets/24/image_5.webp"
     ],
     "old_sort_no": 24,
     "struct_code": "120000-03",
@@ -1009,11 +1009,11 @@ window.SITES_DATA = [
     "river": "大堀溪",
     "tier": "Ⅱ",
     "notes": "左岸有住宅，需考慮噪音影響",
-    "twd97_coord": "X：283198.6671；Y：2765420.7297",
-    "twd97_x": 283198.6671,
-    "twd97_y": 2765420.7297,
-    "lat": 24.996414856089082,
-    "lng": 121.32888436078098,
+    "twd97_coord": "X：261573.7805；Y：2769485.4750",
+    "twd97_x": 261573.7805,
+    "twd97_y": 2769485.475,
+    "lat": 25.033432113511555,
+    "lng": 121.11469101090421,
     "structure_type": "既有設施：大堀溪攔河堰9",
     "development_type": "□引水管渠落差(如跌水工、消能工等) □堰壩高程 □建造/改建時直接設置於閘門 □水庫相連管路或水源調度管路 □原水至淨水場輸水管路 ■水道上具明顯落差(如固床工、落差工等) □支流、排水、圳路匯流處落差 □其他： ex.配合治理工程、簡易自來水、其他引水設施等有水頭可利用者",
     "land_owner": "公有地",
@@ -1036,11 +1036,11 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 5.5,
     "images": [
-      "site_assets/25/image_1.png",
-      "site_assets/25/image_2.jpeg",
-      "site_assets/25/image_3.jpeg",
-      "site_assets/25/image_4.png",
-      "site_assets/25/image_5.png"
+      "site_assets/25/image_1.webp",
+      "site_assets/25/image_2.webp",
+      "site_assets/25/image_3.webp",
+      "site_assets/25/image_4.webp",
+      "site_assets/25/image_5.webp"
     ],
     "old_sort_no": 25,
     "struct_code": "123000-09",
@@ -1162,11 +1162,11 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 5.5,
     "images": [
-      "site_assets/29/image_1.jpg",
-      "site_assets/29/image_2.jpeg",
-      "site_assets/29/image_3.jpeg",
-      "site_assets/29/image_4.jpeg",
-      "site_assets/29/image_5.png"
+      "site_assets/29/image_1.webp",
+      "site_assets/29/image_2.webp",
+      "site_assets/29/image_3.webp",
+      "site_assets/29/image_4.webp",
+      "site_assets/29/image_5.webp"
     ],
     "old_sort_no": 29,
     "struct_code": "121000-14",
@@ -1208,10 +1208,10 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 6.5,
     "images": [
-      "site_assets/26/image_1.png",
-      "site_assets/26/image_2.jpeg",
-      "site_assets/26/image_3.png",
-      "site_assets/26/image_4.png"
+      "site_assets/26/image_1.webp",
+      "site_assets/26/image_2.webp",
+      "site_assets/26/image_3.webp",
+      "site_assets/26/image_4.webp"
     ],
     "old_sort_no": 26,
     "struct_code": "304000Z-02",
@@ -1253,11 +1253,11 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 6.5,
     "images": [
-      "site_assets/31/image_1.jpeg",
-      "site_assets/31/image_2.jpeg",
-      "site_assets/31/image_3.jpeg",
-      "site_assets/31/image_4.jpeg",
-      "site_assets/31/image_5.jpeg"
+      "site_assets/31/image_1.webp",
+      "site_assets/31/image_2.webp",
+      "site_assets/31/image_3.webp",
+      "site_assets/31/image_4.webp",
+      "site_assets/31/image_5.webp"
     ],
     "old_sort_no": 31,
     "struct_code": "121000-16",
@@ -1299,11 +1299,11 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 6.5,
     "images": [
-      "site_assets/30/image_1.jpg",
-      "site_assets/30/image_2.jpg",
-      "site_assets/30/image_3.jpg",
-      "site_assets/30/image_4.png",
-      "site_assets/30/image_5.png"
+      "site_assets/30/image_1.webp",
+      "site_assets/30/image_2.webp",
+      "site_assets/30/image_3.webp",
+      "site_assets/30/image_4.webp",
+      "site_assets/30/image_5.webp"
     ],
     "old_sort_no": 30,
     "struct_code": "120000-11",
@@ -1345,10 +1345,10 @@ window.SITES_DATA = [
     "score_grid": 0.0,
     "total_score": 4.5,
     "images": [
-      "site_assets/27/image_1.png",
-      "site_assets/27/image_2.jpeg",
-      "site_assets/27/image_3.jpeg",
-      "site_assets/27/image_4.jpeg"
+      "site_assets/27/image_1.webp",
+      "site_assets/27/image_2.webp",
+      "site_assets/27/image_3.webp",
+      "site_assets/27/image_4.webp"
     ],
     "old_sort_no": 27,
     "struct_code": "118010-04",
@@ -1390,11 +1390,11 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 4.5,
     "images": [
-      "site_assets/34/image_1.jpg",
-      "site_assets/34/image_2.jpeg",
-      "site_assets/34/image_3.jpeg",
-      "site_assets/34/image_4.jpeg",
-      "site_assets/34/image_5.jpeg"
+      "site_assets/34/image_1.webp",
+      "site_assets/34/image_2.webp",
+      "site_assets/34/image_3.webp",
+      "site_assets/34/image_4.webp",
+      "site_assets/34/image_5.webp"
     ],
     "old_sort_no": 34,
     "struct_code": "121000-13",
@@ -1436,11 +1436,11 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 6.5,
     "images": [
-      "site_assets/35/image_1.jpg",
-      "site_assets/35/image_2.jpg",
-      "site_assets/35/image_3.jpg",
-      "site_assets/35/image_4.png",
-      "site_assets/35/image_5.png"
+      "site_assets/35/image_1.webp",
+      "site_assets/35/image_2.webp",
+      "site_assets/35/image_3.webp",
+      "site_assets/35/image_4.webp",
+      "site_assets/35/image_5.webp"
     ],
     "old_sort_no": 35,
     "struct_code": "120000-05",
@@ -1455,11 +1455,11 @@ window.SITES_DATA = [
     "river": "大堀溪",
     "tier": "Ⅴ",
     "notes": "",
-    "twd97_coord": "X：271304.6326；Y：2759235.4638",
-    "twd97_x": 271304.6326,
-    "twd97_y": 2759235.4638,
-    "lat": 24.940785861560197,
-    "lng": 121.2109610461478,
+    "twd97_coord": "X：262288.3348；Y：2767972.2044",
+    "twd97_x": 262288.3348,
+    "twd97_y": 2767972.2044,
+    "lat": 25.0197641741771,
+    "lng": 121.12175843241018,
     "structure_type": "既有設施：大堀溪攔河堰13",
     "development_type": "□引水管渠落差(如跌水工、消能工等) □堰壩高程 □建造/改建時直接設置於閘門 □水庫相連管路或水源調度管路 □原水至淨水場輸水管路 ■水道上具明顯落差(如固床工、落差工等) □支流、排水、圳路匯流處落差 □其他： ex.配合治理工程、簡易自來水、其他引水設施等有水頭可利用者",
     "land_owner": "涉及私有地",
@@ -1482,11 +1482,11 @@ window.SITES_DATA = [
     "score_grid": 0.0,
     "total_score": 3.5,
     "images": [
-      "site_assets/36/image_1.png",
-      "site_assets/36/image_2.jpeg",
-      "site_assets/36/image_3.jpeg",
-      "site_assets/36/image_4.png",
-      "site_assets/36/image_5.png"
+      "site_assets/36/image_1.webp",
+      "site_assets/36/image_2.webp",
+      "site_assets/36/image_3.webp",
+      "site_assets/36/image_4.webp",
+      "site_assets/36/image_5.webp"
     ],
     "old_sort_no": 36,
     "struct_code": "123000-13",
@@ -1528,10 +1528,10 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 5.5,
     "images": [
-      "site_assets/28/image_1.png",
-      "site_assets/28/image_2.jpeg",
-      "site_assets/28/image_3.jpeg",
-      "site_assets/28/image_4.jpeg"
+      "site_assets/28/image_1.webp",
+      "site_assets/28/image_2.webp",
+      "site_assets/28/image_3.webp",
+      "site_assets/28/image_4.webp"
     ],
     "old_sort_no": 28,
     "struct_code": "118010-03",
@@ -1573,9 +1573,9 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 5.0,
     "images": [
-      "site_assets/32/image_1.png",
-      "site_assets/32/image_2.jpeg",
-      "site_assets/32/image_3.jpeg"
+      "site_assets/32/image_1.webp",
+      "site_assets/32/image_2.webp",
+      "site_assets/32/image_3.webp"
     ],
     "old_sort_no": 32,
     "struct_code": "118010-01",
@@ -1590,11 +1590,11 @@ window.SITES_DATA = [
     "river": "大堀溪",
     "tier": "Ⅴ",
     "notes": "左岸有住宅，需考慮噪音影響",
-    "twd97_coord": "X：271550.6545；Y：2771233.1689",
-    "twd97_x": 271550.6545,
-    "twd97_y": 2771233.1689,
-    "lat": 25.04910158435922,
-    "lng": 121.21358429945089,
+    "twd97_coord": "X：262438.2480；Y：2767383.9551",
+    "twd97_x": 262438.248,
+    "twd97_y": 2767383.9551,
+    "lat": 25.01445203505385,
+    "lng": 121.12323853642775,
     "structure_type": "既有設施：大堀溪攔河堰14",
     "development_type": "□引水管渠落差(如跌水工、消能工等) □堰壩高程 □建造/改建時直接設置於閘門 □水庫相連管路或水源調度管路 □原水至淨水場輸水管路 ■水道上具明顯落差(如固床工、落差工等) □支流、排水、圳路匯流處落差 □其他： ex.配合治理工程、簡易自來水、其他引水設施等有水頭可利用者",
     "land_owner": "涉及私有地",
@@ -1617,11 +1617,11 @@ window.SITES_DATA = [
     "score_grid": 0.0,
     "total_score": 3.0,
     "images": [
-      "site_assets/37/image_1.png",
-      "site_assets/37/image_2.jpeg",
-      "site_assets/37/image_3.jpeg",
-      "site_assets/37/image_4.png",
-      "site_assets/37/image_5.png"
+      "site_assets/37/image_1.webp",
+      "site_assets/37/image_2.webp",
+      "site_assets/37/image_3.webp",
+      "site_assets/37/image_4.webp",
+      "site_assets/37/image_5.webp"
     ],
     "old_sort_no": 37,
     "struct_code": "123000-14",
@@ -1663,11 +1663,11 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 6.0,
     "images": [
-      "site_assets/38/image_1.jpg",
-      "site_assets/38/image_2.jpg",
-      "site_assets/38/image_3.jpg",
-      "site_assets/38/image_4.png",
-      "site_assets/38/image_5.png"
+      "site_assets/38/image_1.webp",
+      "site_assets/38/image_2.webp",
+      "site_assets/38/image_3.webp",
+      "site_assets/38/image_4.webp",
+      "site_assets/38/image_5.webp"
     ],
     "old_sort_no": 38,
     "struct_code": "120000-09",
@@ -1709,10 +1709,10 @@ window.SITES_DATA = [
     "score_grid": 1.0,
     "total_score": 5.0,
     "images": [
-      "site_assets/33/image_1.png",
-      "site_assets/33/image_2.jpeg",
-      "site_assets/33/image_3.jpeg",
-      "site_assets/33/image_4.jpeg"
+      "site_assets/33/image_1.webp",
+      "site_assets/33/image_2.webp",
+      "site_assets/33/image_3.webp",
+      "site_assets/33/image_4.webp"
     ],
     "old_sort_no": 33,
     "struct_code": "118010-07",
@@ -1754,10 +1754,10 @@ window.SITES_DATA = [
     "score_grid": 2.0,
     "total_score": 6.0,
     "images": [
-      "site_assets/39/image_1.png",
-      "site_assets/39/image_2.jpeg",
-      "site_assets/39/image_3.png",
-      "site_assets/39/image_4.png"
+      "site_assets/39/image_1.webp",
+      "site_assets/39/image_2.webp",
+      "site_assets/39/image_3.webp",
+      "site_assets/39/image_4.webp"
     ],
     "old_sort_no": 39,
     "struct_code": "126000-12",
