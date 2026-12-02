@@ -12,6 +12,26 @@ document.addEventListener('DOMContentLoaded', () => {
   let activeBasemap = 'osm';
   let tileLayers = {};
 
+  // Safe DOM Builder (avoids innerHTML string interpolation)
+  function createEl(tag, attrs, ...children) {
+    const el = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === 'className') el.className = v;
+        else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+        else if (k === 'text') el.textContent = v;
+        else if (v !== undefined && v !== null) el.setAttribute(k, String(v));
+      }
+    }
+    for (const child of children) {
+      if (child === null || child === undefined || child === false) continue;
+      el.appendChild(typeof child === 'string' || typeof child === 'number'
+        ? document.createTextNode(String(child))
+        : child);
+    }
+    return el;
+  }
+
   // Filter State
   const filterState = {
     tier: 'ALL',
@@ -117,9 +137,10 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileSheetToggle.addEventListener('click', () => {
         const isCollapsed = sidebarPanel.classList.toggle('sheet-collapsed');
         if (mobileSheetLabel) {
-          mobileSheetLabel.innerHTML = isCollapsed
-            ? '<i class="fa-solid fa-chevron-up"></i> 展開篩選與清單'
-            : '<i class="fa-solid fa-chevron-down"></i> 收合清單看地圖';
+          mobileSheetLabel.replaceChildren(
+            createEl('i', { className: isCollapsed ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down' }),
+            document.createTextNode(isCollapsed ? ' 展開篩選與清單' : ' 收合清單看地圖')
+          );
         }
         setTimeout(() => {
           if (map) map.invalidateSize();
@@ -286,7 +307,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function initRiverFilterChips() {
     const riversList = ['南崁溪', '老街溪', '社子溪', '大堀溪', '茄苳溪', '新街溪', '雙溪口溪', '埔心溪'];
     if (!riverChipsContainer) return;
-    riverChipsContainer.innerHTML = '';
+    riverChipsContainer.replaceChildren();
     
     riversList.forEach(river => {
       const chip = document.createElement('div');
@@ -322,19 +343,19 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. 內政部國土測繪中心 - 臺灣通用電子地圖 (EMAP)
     tileLayers.nlsc_emap = L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://maps.nlsc.gov.tw/" target="_blank">內政部國土測繪中心 NLSC</a>'
+      attribution: '&copy; <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener noreferrer">內政部國土測繪中心 NLSC</a>'
     });
 
     // 2. 內政部國土測繪中心 - 正射影像圖 (PHOTO2)
     tileLayers.nlsc_photo = L.tileLayer('https://wmts.nlsc.gov.tw/wmts/PHOTO2/default/GoogleMapsCompatible/{z}/{y}/{x}', {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://maps.nlsc.gov.tw/" target="_blank">內政部國土測繪中心 NLSC</a>'
+      attribution: '&copy; <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener noreferrer">內政部國土測繪中心 NLSC</a>'
     });
 
     // 3. 內政部國土測繪中心 - 地籍圖 (LAND_OPENDATA) + EMAP 組合圖層
     const cadastralTiles = L.tileLayer('https://wmts.nlsc.gov.tw/wmts/LAND_OPENDATA/default/GoogleMapsCompatible/{z}/{y}/{x}', {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://maps.nlsc.gov.tw/" target="_blank">內政部國土測繪中心 NLSC</a>'
+      attribution: '&copy; <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener noreferrer">內政部國土測繪中心 NLSC</a>'
     });
     tileLayers.nlsc_cadastral = L.layerGroup([
       tileLayers.nlsc_emap,
@@ -344,7 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. 內政部國土測繪中心 - 1/5000 臺灣通用電子地圖 (B5000)
     tileLayers.nlsc_b5000 = L.tileLayer('https://wmts.nlsc.gov.tw/wmts/B5000/default/GoogleMapsCompatible/{z}/{y}/{x}', {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://maps.nlsc.gov.tw/" target="_blank">內政部國土測繪中心 NLSC</a>'
+      attribution: '&copy; <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener noreferrer">內政部國土測繪中心 NLSC</a>'
     });
 
     // Set default basemap to NLSC 臺灣通用電子地圖
@@ -446,36 +467,56 @@ document.addEventListener('DOMContentLoaded', () => {
         const color = getTierColor(site.tier);
         const size = Math.max(26, Math.min(42, 24 + (site.capacity_kw / 15)));
 
+        const markerEl = createEl(
+          'div',
+          { className: 'custom-leaflet-marker', style: { width: `${size}px`, height: `${size}px`, color } },
+          createEl('div', { className: 'marker-inner', style: { background: color }, text: String(site.sort_no) })
+        );
+
         const customIcon = L.divIcon({
           className: 'custom-marker-wrapper',
-          html: `
-            <div class="custom-leaflet-marker" style="width: ${size}px; height: ${size}px; color: ${color};">
-              <div class="marker-inner" style="background: ${color};">
-                ${site.sort_no}
-              </div>
-            </div>
-          `,
+          html: markerEl,
           iconSize: [size, size],
           iconAnchor: [size / 2, size / 2]
         });
 
         const marker = L.marker([site.lat, site.lng], { icon: customIcon });
 
-        const popupHtml = `
-          <div style="min-width: 220px; font-family: 'Noto Sans TC', sans-serif;">
-            <div style="font-weight: 700; font-size: 14px; margin-bottom: 4px; color: #0b0f19;">${site.title}</div>
-            <div style="font-size: 12px; color: #475569; margin-bottom: 8px;">${site.river} · 開發分級：<strong style="color: ${color};">${site.tier}</strong></div>
-            <div style="background: #f1f5f9; padding: 6px 10px; border-radius: 6px; font-size: 12px; margin-bottom: 8px;">
-              <div>裝置容量：<strong>${site.capacity_kw} kW</strong></div>
-              <div>年發電量：<strong>${site.annual_gen_10k} 萬度/年</strong></div>
-            </div>
-            <button onclick="window.openSiteModal(${site.sort_no})" style="width: 100%; background: #00f2fe; color: #0b0f19; border: none; padding: 6px; border-radius: 4px; font-weight: 700; font-size: 12px; cursor: pointer;">
-              查看完整初評表 <i class="fa-solid fa-chevron-right"></i>
-            </button>
-          </div>
-        `;
+        const popupBtn = createEl(
+          'button',
+          {
+            type: 'button',
+            style: {
+              width: '100%', background: '#00f2fe', color: '#0b0f19',
+              border: 'none', padding: '6px', borderRadius: '4px',
+              fontWeight: '700', fontSize: '12px', cursor: 'pointer'
+            }
+          },
+          '查看完整初評表 ',
+          createEl('i', { className: 'fa-solid fa-chevron-right' })
+        );
+        popupBtn.addEventListener('click', () => openSiteEvalModal(site));
 
-        marker.bindPopup(popupHtml);
+        const popupEl = createEl(
+          'div',
+          { style: { minWidth: '220px', fontFamily: "'Noto Sans TC', sans-serif" } },
+          createEl('div', { style: { fontWeight: '700', fontSize: '14px', marginBottom: '4px', color: '#0b0f19' }, text: site.title }),
+          createEl(
+            'div',
+            { style: { fontSize: '12px', color: '#475569', marginBottom: '8px' } },
+            `${site.river} · 開發分級：`,
+            createEl('strong', { style: { color }, text: site.tier })
+          ),
+          createEl(
+            'div',
+            { style: { background: '#f1f5f9', padding: '6px 10px', borderRadius: '6px', fontSize: '12px', marginBottom: '8px' } },
+            createEl('div', null, '裝置容量：', createEl('strong', { text: `${site.capacity_kw} kW` })),
+            createEl('div', null, '年發電量：', createEl('strong', { text: `${site.annual_gen_10k} 萬度/年` }))
+          ),
+          popupBtn
+        );
+
+        marker.bindPopup(popupEl);
         markersGroup.addLayer(marker);
       }
     });
@@ -484,57 +525,83 @@ document.addEventListener('DOMContentLoaded', () => {
   // 7. Render Sidebar Site Cards
   function renderSiteCards() {
     if (!siteCardsList) return;
-    siteCardsList.innerHTML = '';
+    siteCardsList.replaceChildren();
 
     if (filteredSites.length === 0) {
-      siteCardsList.innerHTML = `
-        <div style="text-align: center; color: var(--text-muted); padding: 40px 20px;">
-          <i class="fa-solid fa-filter-circle-xmark" style="font-size: 36px; margin-bottom: 12px; color: var(--text-dim);"></i>
-          <p>無符合條件之場址，請嘗試調整篩選條件。</p>
-        </div>
-      `;
+      siteCardsList.appendChild(
+        createEl(
+          'div',
+          { style: { textAlign: 'center', color: 'var(--text-muted)', padding: '40px 20px' } },
+          createEl('i', { className: 'fa-solid fa-filter-circle-xmark', style: { fontSize: '36px', marginBottom: '12px', color: 'var(--text-dim)' } }),
+          createEl('p', { text: '無符合條件之場址，請嘗試調整篩選條件。' })
+        )
+      );
       return;
     }
 
     filteredSites.forEach(site => {
-      const card = document.createElement('div');
-      card.className = `site-card tier-${site.tier}`;
-      card.innerHTML = `
-        <div class="card-top">
-          <div class="card-title">
-            <span class="card-no">#${site.sort_no}</span>
-            <span class="title-text">${site.title}</span>
-          </div>
-          <span class="tier-badge ${getTierBadgeClass(site.tier)}">第 ${site.tier} 級</span>
-        </div>
-
-        <div class="card-metrics">
-          <div class="metric-cell">
-            <span class="metric-lbl">設計流量</span>
-            <span class="metric-val">${site.q50_text}</span>
-          </div>
-          <div class="metric-cell">
-            <span class="metric-lbl">裝置容量</span>
-            <span class="metric-val">${site.capacity_kw} kW</span>
-          </div>
-          <div class="metric-cell">
-            <span class="metric-lbl">年發電量</span>
-            <span class="metric-val">${site.annual_gen_10k} 萬度</span>
-          </div>
-        </div>
-
-        <div class="card-footer">
-          <div class="river-tag"><i class="fa-solid fa-water"></i> 流域：<strong>${site.river}</strong></div>
-          <div class="click-hint">詳細初評表 <i class="fa-solid fa-angle-right"></i></div>
-        </div>
-
-        ${site.notes ? `
-          <div class="card-notes-alert">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-            <span>${site.notes}</span>
-          </div>
-        ` : ''}
-      `;
+      const card = createEl(
+        'div',
+        { className: `site-card tier-${site.tier}` },
+        createEl(
+          'div',
+          { className: 'card-top' },
+          createEl(
+            'div',
+            { className: 'card-title' },
+            createEl('span', { className: 'card-no', text: `#${site.sort_no}` }),
+            createEl('span', { className: 'title-text', text: site.title })
+          ),
+          createEl('span', { className: `tier-badge ${getTierBadgeClass(site.tier)}`, text: `第 ${site.tier} 級` })
+        ),
+        createEl(
+          'div',
+          { className: 'card-metrics' },
+          createEl(
+            'div',
+            { className: 'metric-cell' },
+            createEl('span', { className: 'metric-lbl', text: '設計流量' }),
+            createEl('span', { className: 'metric-val', text: site.q50_text })
+          ),
+          createEl(
+            'div',
+            { className: 'metric-cell' },
+            createEl('span', { className: 'metric-lbl', text: '裝置容量' }),
+            createEl('span', { className: 'metric-val', text: `${site.capacity_kw} kW` })
+          ),
+          createEl(
+            'div',
+            { className: 'metric-cell' },
+            createEl('span', { className: 'metric-lbl', text: '年發電量' }),
+            createEl('span', { className: 'metric-val', text: `${site.annual_gen_10k} 萬度` })
+          )
+        ),
+        createEl(
+          'div',
+          { className: 'card-footer' },
+          createEl(
+            'div',
+            { className: 'river-tag' },
+            createEl('i', { className: 'fa-solid fa-water' }),
+            ' 流域：',
+            createEl('strong', { text: site.river })
+          ),
+          createEl(
+            'div',
+            { className: 'click-hint' },
+            '詳細初評表 ',
+            createEl('i', { className: 'fa-solid fa-angle-right' })
+          )
+        ),
+        site.notes
+          ? createEl(
+              'div',
+              { className: 'card-notes-alert' },
+              createEl('i', { className: 'fa-solid fa-triangle-exclamation' }),
+              createEl('span', { text: site.notes })
+            )
+          : null
+      );
 
       card.addEventListener('click', () => {
         if (site.lat && site.lng && map) {
@@ -559,14 +626,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // Photo Gallery
     const heroImg = document.getElementById('eval-hero-img');
     const thumbsRow = document.getElementById('eval-thumbs-row');
-    thumbsRow.innerHTML = '';
+    thumbsRow.replaceChildren();
 
     if (site.images && site.images.length > 0) {
       heroImg.src = site.images[0];
       site.images.forEach((imgUrl, idx) => {
-        const thumb = document.createElement('div');
-        thumb.className = `thumb-item ${idx === 0 ? 'active' : ''}`;
-        thumb.innerHTML = `<img src="${imgUrl}" alt="場址相片 ${idx+1}" />`;
+        const thumb = createEl(
+          'div',
+          { className: `thumb-item ${idx === 0 ? 'active' : ''}` },
+          createEl('img', { src: imgUrl, alt: `場址相片 ${idx + 1}` })
+        );
         thumb.addEventListener('click', () => {
           heroImg.src = imgUrl;
           thumbsRow.querySelectorAll('.thumb-item').forEach(t => t.classList.remove('active'));
@@ -605,14 +674,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     siteEvalModal.classList.add('active');
   }
-
-  // Global window handle for Leaflet Popup button
-  window.openSiteModal = function(sortNo) {
-    const site = allSites.find(s => s.sort_no === sortNo);
-    if (site) {
-      openSiteEvalModal(site);
-    }
-  };
 
   // Helper utilities
   function getTierColor(tier) {
@@ -653,20 +714,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initMap();
   initRiverFilterChips();
   applyFilters();
-
-  // If fetch is available, update data dynamically as secondary fallback
-  if (typeof fetch === 'function') {
-    fetch('sites_full_data.json?v=6.0')
-      .then(res => res.json())
-      .then(data => {
-        if (data && data.length > 0) {
-          allSites = data;
-          applyFilters();
-        }
-      })
-      .catch(e => {
-        // Silently use inline window.SITES_DATA fallback
-      });
-  }
 
 });
