@@ -7,19 +7,17 @@
   
   <!-- SEO & Meta -->
   <meta name="description" content="桃園市小水力發電潛力場址（河川排水）互動式 Web GIS 圖台與決策篩選平台">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://wmts.nlsc.gov.tw; connect-src 'self'; object-src 'none'; base-uri 'self';">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- FontAwesome Icons (Self-Hosted) -->
-  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Leaflet CSS (Self-Hosted) -->
-  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
   <!-- App Styles -->
   <link rel="stylesheet" href="styles.css?v=7.0">
@@ -363,7 +361,7 @@
         <!-- Photo Lightbox Gallery -->
         <div class="gallery-section" id="gallery-section">
           <div class="hero-image-wrap">
-            <img id="eval-hero-img" src="" alt="攔水堰現場照片" />
+            <img id="eval-hero-img" src="" alt="攔河堰現場照片" />
           </div>
           <div class="thumbnails-row" id="eval-thumbs-row">
             <!-- Thumbnails rendered via JS -->
@@ -497,14 +495,14 @@
     </div>
   </div>
 
-  <!-- Leaflet JS (Self-Hosted) -->
-  <script src="vendor/leaflet/leaflet.js"></script>
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
   <!-- Synchronous Inline Data Script -->
-  <script src="sites_data.js?v=7.1"></script>
+  <script src="sites_data.js?v=7.0"></script>
 
   <!-- App Logic Script -->
-  <script src="app.js?v=7.1"></script>
+  <script src="app.js?v=7.0"></script>
 
 </body>
 </html>
